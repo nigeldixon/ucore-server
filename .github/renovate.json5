@@ -2,5 +2,21 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "MariaDB Quadlet (quadlets/1003/mariadb.container -> /etc on edith) is digest-pinned and stays on tag 10.6.x (upstream 10.6 EOL 2026-07-06; a move to 10.11 or 11.4 is a deliberate DBA migration with backup + mariadb-upgrade, never Renovate). Renovate opens PRs for review (automerge stays off so DB updates apply only when you merge + sync to /etc + restart mariadb.service).",
+      "matchManagers": ["quadlet"],
+      "matchPackageNames": ["docker.io/library/mariadb"],
+      "allowedVersions": "/^10\\.6\\./",
+      "pinDigests": true,
+      "automerge": false
+    },
+    {
+      "description": "Syncthing Quadlet uses the runtime auto-update lane (AutoUpdate=registry) with floating minor tag :2.2 (no @sha256 pin). podman-auto-update.timer on the host is its updater. Renovate is disabled for this dep so it never rewrites the tag or adds a digest pin. To move to a new minor like 2.3, edit the tag in quadlets/1001/syncthing.container deliberately and sync to /etc.",
+      "matchManagers": ["quadlet"],
+      "matchPackageNames": ["docker.io/syncthing/syncthing"],
+      "enabled": false
+    }
   ]
 }
